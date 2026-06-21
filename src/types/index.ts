@@ -42,6 +42,17 @@ export interface PackedItem {
   gridY: number
 }
 
+export type RelationType = '同属一个人' | '来自同一个家' | '同一段回忆' | '经常一起用' | '先后使用' | '其他'
+
+export interface ItemRelation {
+  id: string
+  fromItemId: string
+  toItemId: string
+  type: RelationType
+  description: string
+  createdAt: number
+}
+
 export interface MovingRecord {
   id: string
   fromAddress: string
@@ -49,6 +60,7 @@ export interface MovingRecord {
   moveDate: string
   description: string
   items: PackedItem[]
+  relations?: ItemRelation[]
 }
 
 export interface CityFragment {
